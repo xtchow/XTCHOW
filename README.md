@@ -1,6 +1,6 @@
 # Sarah Chow
 
-Senior Software Engineer building performant web and mobile applications with React, TypeScript, and Rust.
+Software Engineer building performant web and mobile applications with React, TypeScript, and Rust.
 
 ## Currently
 
