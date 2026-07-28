@@ -28,6 +28,7 @@ import {
   siCypress,
   siPassport,
   siWebassembly,
+  siThreedotjs,
 } from "simple-icons";
 
 import {
@@ -60,6 +61,7 @@ import {
   SiCypress,
   SiPassport,
   SiWebassembly,
+  SiThreedotjs,
 } from "react-icons/si";
 import type { IconType } from "react-icons";
 
@@ -72,6 +74,8 @@ const FALLBACK_COLORS: Record<string, string> = {
   "SWR": "#000000",
   "NextAuth.js": "#000000",
   "Argos CI": "#6B7280",
+  "Zustand": "#8D6748",
+  "Web Audio API": "#22B8CF",
 };
 
 export const techIconMap: Record<string, TechConfig> = {
@@ -109,9 +113,13 @@ export const techIconMap: Record<string, TechConfig> = {
   "WebAssembly": { color: `#${siWebassembly.hex}`, icon: SiWebassembly },
   "React Navigation": { color: `#${siReact.hex}`, icon: SiReact },
   "React Native Maps": { color: `#${siReact.hex}`, icon: SiReact },
+  "Three.js": { color: `#${siThreedotjs.hex}`, icon: SiThreedotjs },
+  "React Three Fiber": { color: `#${siReact.hex}`, icon: SiReact },
   "SWR": { color: FALLBACK_COLORS["SWR"], icon: null },
   "NextAuth.js": { color: FALLBACK_COLORS["NextAuth.js"], icon: null },
   "Argos CI": { color: FALLBACK_COLORS["Argos CI"], icon: null },
+  "Zustand": { color: FALLBACK_COLORS["Zustand"], icon: null },
+  "Web Audio API": { color: FALLBACK_COLORS["Web Audio API"], icon: null },
 };
 
 export function getTechConfig(label: string): TechConfig {
