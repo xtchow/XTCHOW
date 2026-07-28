@@ -1,12 +1,14 @@
 import { Suspense } from "react";
 import { projects } from "@/data/projects";
+import { oneShots } from "@/data/oneShots";
 import { ProjectFilter } from "@/components/projects/ProjectFilter";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
+import { OneShotGrid } from "@/components/one-shots/OneShotGrid";
 import "./projects.scss";
 
 export const metadata = {
   title: "Experience | Sarah Chow",
-  description: "Work experience and software engineering projects",
+  description: "Work experience, software engineering projects, and one-shot builds",
 };
 
 interface ProjectsPageProps {
@@ -34,6 +36,15 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
         </Suspense>
 
         <ProjectGrid projects={filteredProjects} />
+
+        <section id="one-shots" className="projects-page__one-shots">
+          <header className="projects-page__section-header">
+            <h2>One-Shots</h2>
+            <p>Small builds and games, shipped in a sitting.</p>
+          </header>
+
+          <OneShotGrid oneShots={oneShots} />
+        </section>
       </div>
     </main>
   );

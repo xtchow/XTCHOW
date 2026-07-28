@@ -12,4 +12,22 @@
       color: var(--color-text-secondary);
     }
   }
+
+  &__one-shots {
+    margin-top: var(--space-16);
+    padding-top: var(--space-12);
+    border-top: 1px solid var(--color-border);
+  }
+
+  &__section-header {
+    margin-bottom: var(--space-8);
+
+    h2 {
+      margin-bottom: var(--space-2);
+    }
+
+    p {
+      color: var(--color-text-secondary);
+    }
+  }
 }

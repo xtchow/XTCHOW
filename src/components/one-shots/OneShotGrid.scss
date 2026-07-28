@@ -1,0 +1,20 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.one-shot-grid {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: 1fr;
+
+  // Stops at two columns, unlike the project grid — thumbnails need the width.
+  @include respond-to("md") {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  &__empty {
+    padding: var(--space-12);
+    text-align: center;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+  }
+}
