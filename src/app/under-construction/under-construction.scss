@@ -1,0 +1,83 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.construction {
+  // Isometric barrier palette — derived from the site accent so the
+  // illustration tracks the theme instead of hard-coding hazard colors.
+  --barrier-face: var(--color-accent);
+  --barrier-top: #fbbf24;
+  --barrier-side: #d97706;
+  --barrier-stripe: #1c1917;
+  --barrier-post: #57534e;
+  --barrier-post-side: #44403c;
+  --barrier-shadow: rgba(28, 25, 23, 0.1);
+  --barrier-halo: var(--color-accent-subtle);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--space-16) var(--space-4);
+  text-align: center;
+
+  // Soft halo behind the illustration, mirroring the accent at low alpha.
+  background-image: radial-gradient(
+    ellipse 70% 55% at 50% 42%,
+    var(--barrier-halo) 0%,
+    transparent 70%
+  );
+}
+
+[data-theme="dark"] .construction {
+  --barrier-top: #fcd34d;
+  --barrier-side: #b45309;
+  --barrier-stripe: #0c0a09;
+  --barrier-post: #78716c;
+  --barrier-post-side: #57534e;
+  --barrier-shadow: rgba(0, 0, 0, 0.35);
+  // The dark accent-subtle token is a saturated brown; at full strength it
+  // muddies the backdrop, so the halo is mixed down to a faint glow instead.
+  --barrier-halo: color-mix(in srgb, var(--color-accent) 9%, transparent);
+}
+
+.construction__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: $max-width-prose;
+}
+
+.construction__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-8);
+}
+
+.construction__figure {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin-bottom: var(--space-8);
+}
+
+.construction__title {
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-4);
+  text-wrap: balance;
+
+  @include respond-to("md") {
+    font-size: 2.75rem;
+  }
+}
+
+.construction__body {
+  color: var(--color-text-secondary);
+  max-width: 46ch;
+  text-wrap: pretty;
+}

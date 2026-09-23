@@ -31,13 +31,17 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // In construction mode the site chrome is hidden — nav links would only
+  // lead back to the same placeholder.
+  const constructionMode = process.env.CONSTRUCTION_MODE === "true";
+
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} ${robotoMono.variable}`}>
         <ThemeProvider>
-          <Header />
+          {!constructionMode && <Header />}
           <div className="flex-1">{children}</div>
-          <Footer />
+          {!constructionMode && <Footer />}
         </ThemeProvider>
       </body>
     </html>
